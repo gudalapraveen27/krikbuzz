@@ -28,7 +28,7 @@ if (process.env.ADMIN_EMAIL) {
 }
 
 const port = Number(process.env.PORT) || 5000;
-server.listen(port, () => console.log(`Krikbuzz API listening on ${port}`));
+server.listen(port,"0.0.0.0", () => console.log(`Krikbuzz API listening on ${port}`));
 const stopSimulator = startSimulator(socketHub);
 for (const signal of ["SIGINT", "SIGTERM"]) {
   process.on(signal, () => { stopSimulator(); socketHub.close(); server.close(() => process.exit(0)); });
